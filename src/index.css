@@ -1,0 +1,75 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-white/10;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply min-h-screen bg-kroc-plum text-white font-sans antialiased;
+  }
+
+  #root {
+    @apply min-h-screen;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@layer components {
+  .container-max {
+    @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-padding {
+    @apply py-16 md:py-24;
+  }
+
+  .glass-effect {
+    @apply border border-white/10 bg-white/5 backdrop-blur-xl;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2
+    rounded-xl bg-kroc-orange px-6 py-3
+    font-semibold text-white transition-all duration-300
+    hover:scale-105 hover:bg-orange-500;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2
+    rounded-xl border border-white/20 px-6 py-3
+    font-semibold text-white transition-all duration-300
+    hover:bg-white/10;
+  }
+}
+
+::selection {
+  background: #F02B72;
+  color: white;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #26001F;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(#F02B72, #FF4B20);
+  border-radius: 8px;
+}
