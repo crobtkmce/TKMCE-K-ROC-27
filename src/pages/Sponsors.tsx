@@ -8,6 +8,27 @@ import protomechLogo from "../assets/images/partners/protomech.png";
 import stemLogo from "../assets/images/partners/stem-robotics.png";
 import elxtronLogo from "../assets/images/partners/elxtron.png";
 
+const CONTACT_EMAIL = "crob@tkmce.ac.in";
+
+const EMAIL_SUBJECT = "Sponsorship Enquiry - TKMCE K-ROC '27";
+
+const EMAIL_BODY = `Hello C-ROB Team,
+
+I am writing to enquire about sponsorship opportunities for TKMCE K-ROC '27.
+
+Regards,`;
+
+const gmailCompose =
+  `https://mail.google.com/mail/?view=cm&fs=1` +
+  `&to=${encodeURIComponent(CONTACT_EMAIL)}` +
+  `&su=${encodeURIComponent(EMAIL_SUBJECT)}` +
+  `&body=${encodeURIComponent(EMAIL_BODY)}`;
+
+const mobileMailto =
+  `mailto:${CONTACT_EMAIL}` +
+  `?subject=${encodeURIComponent(EMAIL_SUBJECT)}` +
+  `&body=${encodeURIComponent(EMAIL_BODY)}`;
+
 const previousPartners = [
   {
     name: "Department of Computer Science and Engineering, TKMCE",
@@ -151,9 +172,20 @@ export default function Sponsors() {
                   engineers at TKMCE Kerala RoboCup '27.
                 </p>
 
+                {/* Desktop: Gmail Compose */}
                 <a
-                  href="mailto:crob@tkmce.ac.in?subject=K-ROC%2027%20Sponsorship%20Enquiry"
-                  className="btn-primary mt-9"
+                  href={gmailCompose}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-primary hidden md:inline-flex"
+                >
+                  Sponsorship Enquiry <Mail size={18} />
+                </a>
+
+                {/* Mobile: Open configured email app */}
+                <a
+                  href={mobileMailto}
+                  className="btn-primary inline-flex md:hidden"
                 >
                   Sponsorship Enquiry <Mail size={18} />
                 </a>
