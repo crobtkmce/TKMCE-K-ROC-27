@@ -1,9 +1,13 @@
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&family=Orbitron:wght@400;500;600;700;800;900&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* =========================================
+   GLOBAL STYLES
+========================================= */
 
 @layer base {
   * {
@@ -72,4 +76,854 @@
 ::-webkit-scrollbar-thumb {
   background: linear-gradient(#F02B72, #FF4B20);
   border-radius: 8px;
+}
+
+/* =========================================
+   K-ROC HERO – BACKGROUND
+========================================= */
+
+.kroc-hero {
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 72% 45%, rgba(240, 43, 114, 0.12), transparent 40%),
+    radial-gradient(ellipse at 15% 55%, rgba(255, 75, 32, 0.09), transparent 38%),
+    #26001f;
+}
+
+.hero-ambient {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgba(240, 43, 114, 0.06),
+    transparent 70%
+  );
+  animation: ambientPulse 8s ease-in-out infinite alternate;
+}
+
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  opacity: 0.13;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px);
+  background-size: 65px 65px;
+  mask-image: radial-gradient(ellipse at center, black, transparent 80%);
+}
+
+/* =========================================
+   TOP LOGO AND COUNTDOWN ROW
+========================================= */
+
+.hero-topbar {
+  display: grid;
+  grid-template-columns: minmax(150px, 1fr) auto minmax(100px, 1fr);
+  align-items: center;
+  gap: 28px;
+  min-height: 125px;
+  border-bottom: 1px solid rgba(255,255,255,0.12);
+  padding: 15px 0 22px;
+}
+
+.hero-logo-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+
+.hero-crob-logo {
+  justify-content: flex-start;
+}
+
+.hero-crob-logo img {
+  width: min(100%, 210px);
+  max-height: 82px;
+  object-fit: contain;
+  mix-blend-mode: screen;
+}
+
+.hero-tkm-logo {
+  justify-content: flex-end;
+}
+
+.hero-tkm-logo img {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+  filter: none;
+  opacity: 1;
+}
+
+/* =========================================
+   HERO COUNTDOWN – ENLARGED
+========================================= */
+
+.hero-countdown {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  min-width: 350px;
+  padding: 14px 32px;
+  border: 1px solid rgba(240,43,114,0.4);
+  border-radius: 20px;
+  background: linear-gradient(
+    135deg,
+    rgba(240,43,114,0.12),
+    rgba(255,75,32,0.08)
+  );
+  box-shadow:
+    0 0 25px rgba(240,43,114,0.13),
+    inset 0 0 20px rgba(255,255,255,0.025);
+}
+
+.hero-countdown-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #ff704c;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  white-space: nowrap;
+}
+
+.hero-countdown-units {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+}
+
+.hero-countdown-unit {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  font-family: 'Orbitron', sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-countdown-unit span {
+  color: white;
+  font-size: 30px;
+  font-weight: 800;
+  text-shadow: 0 0 14px rgba(240,43,114,0.35);
+}
+
+.hero-countdown-unit small {
+  color: #ff704c;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+/* =========================================
+   HERO TITLE
+========================================= */
+
+.kroc-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 12px;
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(3.2rem, 8vw, 7.2rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.07em;
+}
+
+.kroc-title-main {
+  color: #fff;
+  text-shadow:
+    0 0 12px rgba(255,255,255,0.2),
+    0 0 40px rgba(240,43,114,0.18);
+}
+
+.kroc-title-year {
+  color: #ff582d;
+  text-shadow:
+    0 0 12px rgba(255,75,32,0.6),
+    0 0 35px rgba(255,75,32,0.3);
+  animation: titleGlow 3s ease-in-out infinite alternate;
+}
+
+.hero-title-line {
+  width: min(100%, 410px);
+  height: 2px;
+  margin: 17px auto 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #f02b72,
+    #ff4b20,
+    transparent
+  );
+  box-shadow: 0 0 12px rgba(255,75,32,0.6);
+}
+
+/* =========================================
+   ORBITAL CIRCLES
+========================================= */
+
+.hero-orbit {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  border: 1px solid rgba(240,43,114,0.3);
+  border-radius: 50%;
+}
+
+.hero-orbit-one {
+  width: 580px;
+  height: 580px;
+  top: 20%;
+  left: -180px;
+  animation: orbitRotate 32s linear infinite;
+}
+
+.hero-orbit-two {
+  width: 760px;
+  height: 760px;
+  top: 10%;
+  left: -270px;
+  border-color: rgba(255,75,32,0.25);
+  border-style: dashed;
+  animation: orbitRotate 48s linear infinite reverse;
+}
+
+.hero-orbit-three {
+  width: 420px;
+  height: 420px;
+  right: -200px;
+  top: 20%;
+  border-color: rgba(255,75,32,0.28);
+  animation: orbitRotate 26s linear infinite;
+}
+
+/* =========================================
+   ENERGY ARCS
+========================================= */
+
+.hero-energy {
+  position: absolute;
+  z-index: -1;
+  width: 600px;
+  height: 600px;
+  border: 2px solid transparent;
+  border-top-color: rgba(255,75,32,0.8);
+  border-radius: 50%;
+  pointer-events: none;
+  filter: drop-shadow(0 0 7px rgba(255,75,32,0.8));
+}
+
+.hero-energy-one {
+  left: -230px;
+  top: 18%;
+  transform: rotate(30deg);
+  animation: energyRotate 12s linear infinite;
+}
+
+.hero-energy-two {
+  right: -300px;
+  top: 8%;
+  width: 700px;
+  height: 700px;
+  border-top-color: rgba(240,43,114,0.75);
+  animation: energyRotate 18s linear infinite reverse;
+}
+
+/* =========================================
+   HUMANOID VISUAL EFFECTS
+========================================= */
+
+.hero-robot-glow {
+  position: absolute;
+  width: 75%;
+  height: 75%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(240,43,114,0.23),
+    transparent 68%
+  );
+  filter: blur(35px);
+  animation: robotGlow 5s ease-in-out infinite alternate;
+}
+
+.hero-robot-rings {
+  position: absolute;
+  width: 82%;
+  aspect-ratio: 1;
+  border: 1px solid rgba(255,75,32,0.32);
+  border-radius: 50%;
+  box-shadow:
+    0 0 35px rgba(240,43,114,0.1),
+    inset 0 0 35px rgba(255,75,32,0.08);
+  animation: robotRingPulse 5s ease-in-out infinite;
+}
+
+.hero-robot-rings::before,
+.hero-robot-rings::after {
+  content: "";
+  position: absolute;
+  inset: 9%;
+  border: 1px dashed rgba(240,43,114,0.5);
+  border-radius: 50%;
+  animation: orbitRotate 35s linear infinite;
+}
+
+.hero-robot-rings::after {
+  inset: 18%;
+  border-color: rgba(255,75,32,0.5);
+  animation-direction: reverse;
+  animation-duration: 24s;
+}
+
+.hero-scan-line {
+  position: absolute;
+  z-index: 11;
+  top: 12%;
+  left: 8%;
+  width: 84%;
+  height: 2px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,75,32,0.9),
+    transparent
+  );
+  box-shadow: 0 0 15px rgba(255,75,32,0.8);
+  opacity: 0;
+  animation: robotScan 7s ease-in-out infinite;
+}
+
+/* =========================================
+   FLOATING PARTICLES
+========================================= */
+
+.hero-particle {
+  position: absolute;
+  z-index: -1;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #ff704c;
+  box-shadow: 0 0 12px 3px rgba(255,75,32,0.5);
+  animation: particleFloat 7s ease-in-out infinite;
+}
+
+.particle-one {
+  top: 25%;
+  left: 13%;
+}
+
+.particle-two {
+  top: 62%;
+  left: 42%;
+  animation-delay: -2s;
+}
+
+.particle-three {
+  top: 34%;
+  right: 15%;
+  animation-delay: -4s;
+}
+
+.particle-four {
+  top: 78%;
+  right: 28%;
+  animation-delay: -1s;
+}
+
+.particle-five {
+  top: 18%;
+  right: 40%;
+  animation-delay: -3s;
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes orbitRotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes energyRotate {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes titleGlow {
+  from {
+    filter: brightness(0.9);
+  }
+
+  to {
+    filter: brightness(1.3);
+  }
+}
+
+@keyframes ambientPulse {
+  from {
+    opacity: 0.5;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes robotGlow {
+  from {
+    transform: scale(0.9);
+    opacity: 0.5;
+  }
+
+  to {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+}
+
+@keyframes robotRingPulse {
+  0%, 100% {
+    transform: scale(0.96);
+    opacity: 0.45;
+  }
+
+  50% {
+    transform: scale(1.04);
+    opacity: 0.9;
+  }
+}
+
+@keyframes robotScan {
+  0% {
+    top: 12%;
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 0.8;
+  }
+
+  85% {
+    opacity: 0.8;
+  }
+
+  100% {
+    top: 88%;
+    opacity: 0;
+  }
+}
+
+@keyframes particleFloat {
+  0%, 100% {
+    transform: translate(0, 0);
+    opacity: 0.3;
+  }
+
+  50% {
+    transform: translate(15px, -25px);
+    opacity: 1;
+  }
+}
+
+/* =========================================
+   TABLET RESPONSIVENESS
+========================================= */
+
+@media (min-width: 641px) and (max-width: 900px) {
+  .hero-topbar {
+    grid-template-columns: minmax(100px, 1fr) auto minmax(75px, 1fr);
+    gap: 12px;
+  }
+
+  .hero-countdown {
+    min-width: 290px;
+    padding: 12px 18px;
+  }
+
+  .hero-countdown-units {
+    gap: 13px;
+  }
+
+  .hero-countdown-unit span {
+    font-size: 23px;
+  }
+
+  .hero-crob-logo img {
+    max-height: 65px;
+  }
+
+  .hero-tkm-logo img {
+    width: 75px;
+    height: 75px;
+  }
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 640px) {
+  .hero-topbar {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 7px;
+    min-height: 95px;
+    padding: 10px 0 15px;
+  }
+
+  .hero-crob-logo img {
+    width: 100%;
+    max-height: 45px;
+  }
+
+  .hero-tkm-logo img {
+    width: 52px;
+    height: 52px;
+  }
+
+  .hero-countdown {
+    min-width: 0;
+    padding: 10px 9px;
+    gap: 8px;
+    border-radius: 13px;
+  }
+
+  .hero-countdown-heading {
+    font-size: 7px;
+    letter-spacing: 0.06em;
+  }
+
+  .hero-countdown-units {
+    gap: 8px;
+  }
+
+  .hero-countdown-unit {
+    gap: 2px;
+  }
+
+  .hero-countdown-unit span {
+    font-size: 14px;
+  }
+
+  .hero-countdown-unit small {
+    font-size: 7px;
+  }
+
+  .kroc-title {
+    gap: 7px;
+    letter-spacing: -0.06em;
+  }
+
+  .hero-orbit-one {
+    width: 400px;
+    height: 400px;
+  }
+
+  .hero-orbit-two {
+    width: 520px;
+    height: 520px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .kroc-hero *,
+  .kroc-hero *::before,
+  .kroc-hero *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ==========================================
+   K-ROC REUSABLE REVEAL ANIMATIONS
+========================================== */
+
+.reveal {
+  opacity: 0;
+  transition:
+    opacity 800ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 800ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    filter 800ms ease,
+    clip-path 900ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.reveal-up {
+  transform: translateY(45px);
+}
+
+.reveal-left {
+  transform: translateX(-45px);
+}
+
+.reveal-right {
+  transform: translateX(45px);
+}
+
+.reveal-scale {
+  transform: scale(0.88);
+}
+
+.reveal-blur {
+  transform: translateY(20px);
+  filter: blur(12px);
+}
+
+.reveal-clip {
+  clip-path: inset(0 0 100% 0);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translate(0, 0) scale(1);
+  filter: blur(0);
+  clip-path: inset(0 0 0 0);
+}
+
+/* ==========================================
+   PAGE ATMOSPHERE
+========================================== */
+
+.page-atmosphere {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.page-atmosphere::before,
+.page-atmosphere::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.12;
+  animation: atmosphere-drift 16s ease-in-out infinite alternate;
+}
+
+.page-atmosphere::before {
+  width: 360px;
+  height: 360px;
+  top: 10%;
+  right: -180px;
+  background: #f02b72;
+}
+
+.page-atmosphere::after {
+  width: 320px;
+  height: 320px;
+  bottom: 8%;
+  left: -170px;
+  background: #ff4b20;
+  animation-delay: -7s;
+}
+
+@keyframes atmosphere-drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(0.9);
+  }
+  to {
+    transform: translate3d(-35px, 45px, 0) scale(1.15);
+  }
+}
+
+/* ==========================================
+   INTERACTIVE CARDS
+========================================== */
+
+.motion-card {
+  transition:
+    transform 450ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    border-color 450ms ease,
+    box-shadow 450ms ease;
+}
+
+@media (hover: hover) {
+  .motion-card:hover {
+    transform: translateY(-7px);
+    border-color: rgba(240, 43, 114, 0.4);
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.2);
+  }
+}
+
+/* ==========================================
+   ABOUT - ORBITAL MOTION
+========================================== */
+
+.about-orbit {
+  position: relative;
+  isolation: isolate;
+}
+
+.about-orbit::after {
+  content: "";
+  position: absolute;
+  width: 230px;
+  height: 230px;
+  border: 1px solid rgba(240, 43, 114, 0.17);
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  animation: about-orbit-pulse 8s ease-in-out infinite;
+}
+
+@keyframes about-orbit-pulse {
+  0%, 100% {
+    scale: 0.9;
+    opacity: 0.35;
+  }
+  50% {
+    scale: 1.12;
+    opacity: 0.85;
+  }
+}
+
+/* ==========================================
+   EVENTS - SCANNING HIGHLIGHT
+========================================== */
+
+.event-motion {
+  position: relative;
+  overflow: hidden;
+}
+
+.event-motion::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.07) 50%,
+    transparent 65%
+  );
+  transform: translateX(-120%);
+  transition: transform 900ms ease;
+  pointer-events: none;
+}
+
+.event-motion:hover::after {
+  transform: translateX(120%);
+}
+
+/* ==========================================
+   SCHEDULE - TIMELINE
+========================================== */
+
+.timeline-line {
+  transform-origin: top;
+  animation: timeline-draw 1.8s ease-out both;
+}
+
+@keyframes timeline-draw {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/* ==========================================
+   SPONSORS - LOGO INTERACTION
+========================================== */
+
+.partner-motion {
+  transition:
+    transform 500ms ease,
+    box-shadow 500ms ease;
+}
+
+@media (hover: hover) {
+  .partner-motion:hover {
+    transform: translateY(-8px) scale(1.025);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+  }
+}
+
+/* ==========================================
+   CONTACT - SIGNAL PULSE
+========================================== */
+
+.contact-signal {
+  animation: contact-signal 3s ease-in-out infinite;
+}
+
+@keyframes contact-signal {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(240, 43, 114, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 0 12px rgba(240, 43, 114, 0);
+  }
+}
+
+/* ==========================================
+   REGISTER - FORM INTERACTIONS
+========================================== */
+
+.form-motion input,
+.form-motion textarea,
+.form-motion select {
+  transition:
+    border-color 250ms ease,
+    box-shadow 250ms ease,
+    background-color 250ms ease;
+}
+
+.form-motion input:focus,
+.form-motion textarea:focus,
+.form-motion select:focus {
+  border-color: #f02b72;
+  box-shadow: 0 0 0 3px rgba(240, 43, 114, 0.12);
+  outline: none;
+}
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .page-atmosphere::before,
+  .page-atmosphere::after,
+  .about-orbit::after,
+  .timeline-line,
+  .contact-signal {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    clip-path: none !important;
+  }
+
+  .motion-card,
+  .partner-motion {
+    transition: none !important;
+  }
 }

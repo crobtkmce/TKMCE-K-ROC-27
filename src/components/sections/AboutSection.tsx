@@ -1,6 +1,5 @@
 
 import { Building2, Bot, Lightbulb, Users, Handshake, Trophy } from "lucide-react";
-import ObjectivesSection from "./ObjectivesSection";
 
 const highlights = [
   {
