@@ -1,11 +1,9 @@
-
 import {
   Bot,
   Code2,
   Lightbulb,
   Rocket,
   Cpu,
-  Car,
   Trophy,
   Clock,
 } from "lucide-react";
@@ -13,29 +11,26 @@ import Reveal from "../components/ui/Reveal";
 
 const roboticsEvents = [
   {
-    title: "8 Kg RoboWar",
-    description: "A heavyweight robotics battle competition.",
+    title: "8 kg RoboWar",
+    description: "A robotics combat competition.",
     icon: Bot,
   },
   {
-    title: "500 g RoboWar with Weapon",
-    description: "A lightweight RoboWar competition.",
+    title: "1 kg RoboWar with Weapons",
+    description: "A lightweight RoboWar competition with weapons.",
     icon: Bot,
   },
   {
     title: "Line Follower",
-    description: "Robots navigate a predefined track by following a line.",
+    description:
+      "Robots navigate a predefined track by following a line.",
     icon: Cpu,
   },
   {
     title: "RoboSoccer",
-    description: "Robotics meets the excitement of football.",
+    description:
+      "A robotics competition based on soccer.",
     icon: Trophy,
-  },
-  {
-    title: "RC Car Racing",
-    description: "A racing competition featuring remote-controlled cars.",
-    icon: Car,
   },
 ];
 
@@ -70,7 +65,7 @@ function Events() {
                 INDUSTRY CHALLENGE
               </span>
               <span className="flex items-center gap-2 text-sm font-semibold text-white/80">
-                <Clock size={17} /> 24-Hour Challenge
+                <Clock size={17} /> Day 1 – Day 2
               </span>
             </div>
 
@@ -81,9 +76,10 @@ function Events() {
                   Hireathon
                 </h2>
                 <p className="mt-6 leading-8 text-white/75">
-                  A 24-hour non-stop challenge connecting student talent with
-                  participating companies through real-world hardware,
-                  software, and integrated engineering problems.
+                  A challenge connecting student talent with participating companies
+                  through software, hardware and integrated engineering problems.
+                  The event includes a software challenge and a hardware + software
+                  challenge, followed by team evaluation and result announcement.
                 </p>
               </div>
 
@@ -131,10 +127,9 @@ function Events() {
                   Startup and Product Exhibition
                 </h3>
                 <p className="mt-5 leading-8 text-white/65">
-                  An exhibition platform for startups from across Kerala to
-                  showcase their products, prototypes, and innovative solutions,
-                  with opportunities for direct interaction with potential
-                  investors and startup ecosystem representatives.
+                  An exhibition platform for startups to showcase their products,
+                  prototypes and innovative solutions. The exhibition will feature
+                  online and spot registration.
                 </p>
               </article>
             </Reveal>
@@ -152,22 +147,21 @@ function Events() {
                   Theme: Make It Simple
                 </p>
                 <p className="mt-5 leading-8 text-white/65">
-                  An exhibition exclusively for school and college students
-                  to present their projects and prototypes before an
-                  evaluation panel.
+                  An exhibition for school and college students to present their
+                  projects and prototypes.
                 </p>
 
                 <div className="mt-7 grid gap-4 sm:grid-cols-2">
                   <div className="rounded-2xl bg-white/5 p-5">
                     <Cpu className="mb-3 h-6 w-6 text-kroc-pink" />
-                    <h4 className="font-bold">IoT Category</h4>
+                    <h4 className="font-bold">IoT Projects</h4>
                     <p className="mt-2 text-sm leading-6 text-white/55">
                       Basic models and creative robotic concepts.
                     </p>
                   </div>
                   <div className="rounded-2xl bg-white/5 p-5">
                     <Bot className="mb-3 h-6 w-6 text-kroc-pink" />
-                    <h4 className="font-bold">Robotics Category</h4>
+                    <h4 className="font-bold">Robotics Projects</h4>
                     <p className="mt-2 text-sm leading-6 text-white/55">
                       Advanced robotics designs and real-world
                       problem-solving prototypes.
