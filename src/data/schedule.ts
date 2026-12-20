@@ -2,7 +2,7 @@
 import { Bot, Rocket } from "lucide-react";
 
 export const scheduleInfo = {
-  dates: "20–21 February 2027",
+  dates: "xx-yy February 2027",
   duration: "2 Days",
   venue: "TKM College of Engineering, Kollam",
 };
@@ -11,7 +11,7 @@ export const scheduleDays = [
   {
     id: "day-1",
     day: "DAY 01",
-    date: "20 February 2027",
+    date: "xx February 2027",
     title: "Innovation Begins",
     description:
       "Inauguration, project exhibitions, Hireathon challenges, robotics competitions and cultural activities.",
@@ -98,7 +98,7 @@ export const scheduleDays = [
   {
     id: "day-2",
     day: "DAY 02",
-    date: "21 February 2027",
+    date: "yy February 2027",
     title: "Innovation Continues",
     description:
       "Student project exhibitions, robotic demonstrations, RC car racing and Hireathon evaluation.",

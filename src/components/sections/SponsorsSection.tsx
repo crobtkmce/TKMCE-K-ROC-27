@@ -1,4 +1,3 @@
-
 import { Link } from "react-router-dom";
 import { ArrowUpRight, Handshake } from "lucide-react";
 

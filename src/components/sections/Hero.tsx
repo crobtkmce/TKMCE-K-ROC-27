@@ -1,45 +1,13 @@
 
-import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowUpRight, ArrowDown, CalendarDays } from "lucide-react";
+import { ArrowUpRight, ArrowDown } from "lucide-react";
 
 import heroImage from "../../assets/images/humanoid.png";
 import crobLogo from "../../assets/images/crob-logo.png";
 import tkmLogo from "../../assets/images/tkm-logo.webp";
-
-const EVENT_DATE = new Date("2027-02-20T00:00:00+05:30").getTime();
-
-function getTimeLeft() {
-  const difference = Math.max(0, EVENT_DATE - Date.now());
-
-  return {
-    days: Math.floor(difference / 86400000),
-    hours: Math.floor((difference / 3600000) % 24),
-    minutes: Math.floor((difference / 60000) % 60),
-    seconds: Math.floor((difference / 1000) % 60),
-  };
-}
-
-const countdownUnits = [
-  { key: "days", label: "D" },
-  { key: "hours", label: "H" },
-  { key: "minutes", label: "M" },
-  { key: "seconds", label: "S" },
-] as const;
+import krocLogo from "../../assets/images/kroc-logo.png";
 
 export default function Hero() {
-  const [timeLeft, setTimeLeft] = useState(getTimeLeft);
-
-  useEffect(() => {
-    const timer = window.setInterval(() => {
-      setTimeLeft(getTimeLeft());
-    }, 1000);
-
-    return () => window.clearInterval(timer);
-  }, []);
-
-  const eventStarted = EVENT_DATE <= Date.now();
-
   return (
     <section
       id="home"
@@ -66,30 +34,48 @@ export default function Hero() {
       <div className="hero-particle particle-five" />
 
       <div className="container-max relative z-10">
-        {/* Top identity and countdown row */}
-        <div className="hero-topbar">
+
+        {/* Top identity row */}
+        <div
+          className="hero-topbar"
+          style={{
+            display: "grid",
+            gridTemplateColumns: "1fr 160px 1fr",
+            alignItems: "center",
+            gap: "28px",
+          }}
+        >
+          {/* C-ROB Logo */}
           <div className="hero-logo-wrap hero-crob-logo">
             <img src={crobLogo} alt="C-ROB" />
           </div>
 
-          <div className="hero-countdown">
-            <div className="hero-countdown-heading">
-              <CalendarDays size={13} />
-              <span>{eventStarted ? "EVENT IS HERE" : "COUNTDOWN TO K-ROC '27"}</span>
-            </div>
-
-            <div className="hero-countdown-units">
-              {countdownUnits.map((unit) => (
-                <div key={unit.key} className="hero-countdown-unit">
-                  <span>
-                    {String(timeLeft[unit.key]).padStart(2, "0")}
-                  </span>
-                  <small>{unit.label}</small>
-                </div>
-              ))}
-            </div>
+          {/* K-ROC Logo */}
+          <div
+            style={{
+              width: "340px",
+              height: "125px",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              margin: "auto",
+              justifySelf: "center",
+              position: "relative",
+              left: "-85px",
+            }}
+          >
+            <img
+              src={krocLogo}
+              alt="K-ROC '27"
+              style={{
+                width: "100%",
+                height: "100%",
+                objectFit: "contain",
+              }}
+            />
           </div>
 
+          {/* TKMCE Logo */}
           <div className="hero-logo-wrap hero-tkm-logo">
             <img src={tkmLogo} alt="TKM College of Engineering" />
           </div>
@@ -97,6 +83,7 @@ export default function Hero() {
 
         {/* Main hero */}
         <div className="grid items-center gap-5 py-8 lg:grid-cols-2 lg:gap-0 lg:py-4">
+
           {/* Humanoid visual */}
           <div className="relative order-1 flex h-[390px] items-center justify-center sm:h-[500px] lg:order-1 lg:h-[650px]">
             <div className="hero-robot-glow" />
@@ -118,12 +105,13 @@ export default function Hero() {
 
           {/* Event title and information */}
           <div className="relative z-20 order-2 pb-16 text-center lg:order-2 lg:pb-20 lg:text-left">
+
             <div className="mb-7 inline-flex items-center gap-3 rounded-full border border-kroc-pink/30 bg-kroc-pink/10 px-4 py-2 text-xs font-bold tracking-[0.18em] text-kroc-pink">
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-kroc-orange opacity-75" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-kroc-orange" />
               </span>
-              20–21 FEBRUARY 2027 · KERALA, INDIA
+              xx-yy FEBRUARY 2027 · KERALA, INDIA
             </div>
 
             <p className="mb-4 text-xs font-bold tracking-[0.3em] text-white/55">
@@ -165,6 +153,7 @@ export default function Hero() {
               SCROLL TO EXPLORE
               <ArrowDown size={15} />
             </a>
+
           </div>
         </div>
       </div>

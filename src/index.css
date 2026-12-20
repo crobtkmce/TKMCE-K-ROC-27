@@ -927,3 +927,9 @@
     transition: none !important;
   }
 }
+
+@media (max-width: 640px) {
+  .hero-topbar > div:nth-child(2) {
+    left: 0 !important;
+  }
+}

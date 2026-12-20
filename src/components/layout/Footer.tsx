@@ -31,7 +31,7 @@ export default function Footer() {
             K-ROC <span className="text-kroc-pink">'27</span>
           </h2>
           <p className="mt-2 text-sm text-white/50">
-            TKMCE Kerala RoboCup · 20–21 February 2027
+            TKMCE Kerala RoboCup · xx-yy February 2027
           </p>
         </div>
 
