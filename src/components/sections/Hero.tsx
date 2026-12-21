@@ -36,43 +36,15 @@ export default function Hero() {
       <div className="container-max relative z-10">
 
         {/* Top identity row */}
-        <div
-          className="hero-topbar"
-          style={{
-            display: "grid",
-            gridTemplateColumns: "1fr 160px 1fr",
-            alignItems: "center",
-            gap: "28px",
-          }}
-        >
+        <div className="hero-topbar">
           {/* C-ROB Logo */}
           <div className="hero-logo-wrap hero-crob-logo">
             <img src={crobLogo} alt="C-ROB" />
           </div>
 
           {/* K-ROC Logo */}
-          <div
-            style={{
-              width: "340px",
-              height: "125px",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              margin: "auto",
-              justifySelf: "center",
-              position: "relative",
-              left: "-85px",
-            }}
-          >
-            <img
-              src={krocLogo}
-              alt="K-ROC '27"
-              style={{
-                width: "100%",
-                height: "100%",
-                objectFit: "contain",
-              }}
-            />
+          <div className="hero-kroc-logo">
+            <img src={krocLogo} alt="K-ROC '27" />
           </div>
 
           {/* TKMCE Logo */}
