@@ -34,7 +34,6 @@ export default function Hero() {
       <div className="hero-particle particle-five" />
 
       <div className="container-max relative z-10">
-
         {/* Top identity row */}
         <div className="hero-topbar">
           {/* C-ROB Logo */}
@@ -42,20 +41,28 @@ export default function Hero() {
             <img src={crobLogo} alt="C-ROB" />
           </div>
 
-          {/* K-ROC Logo */}
+          {/* K-ROC Logo with ambient lighting */}
           <div className="hero-kroc-logo">
-            <img src={krocLogo} alt="K-ROC '27" />
+            <div className="hero-kroc-glow" />
+            <div className="hero-kroc-backdrop" />
+
+            <img
+              src={krocLogo}
+              alt="K-ROC '27"
+            />
           </div>
 
           {/* TKMCE Logo */}
           <div className="hero-logo-wrap hero-tkm-logo">
-            <img src={tkmLogo} alt="TKM College of Engineering" />
+            <img
+              src={tkmLogo}
+              alt="TKM College of Engineering"
+            />
           </div>
         </div>
 
         {/* Main hero */}
         <div className="grid items-center gap-5 py-8 lg:grid-cols-2 lg:gap-0 lg:py-4">
-
           {/* Humanoid visual */}
           <div className="relative order-1 flex h-[390px] items-center justify-center sm:h-[500px] lg:order-1 lg:h-[650px]">
             <div className="hero-robot-glow" />
@@ -77,13 +84,12 @@ export default function Hero() {
 
           {/* Event title and information */}
           <div className="relative z-20 order-2 pb-16 text-center lg:order-2 lg:pb-20 lg:text-left">
-
             <div className="mb-7 inline-flex items-center gap-3 rounded-full border border-kroc-pink/30 bg-kroc-pink/10 px-4 py-2 text-xs font-bold tracking-[0.18em] text-kroc-pink">
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-kroc-orange opacity-75" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-kroc-orange" />
               </span>
-              xx-yy FEBRUARY 2027 · KERALA, INDIA
+              20–21 FEBRUARY 2027 · KERALA, INDIA
             </div>
 
             <p className="mb-4 text-xs font-bold tracking-[0.3em] text-white/55">
@@ -125,7 +131,6 @@ export default function Hero() {
               SCROLL TO EXPLORE
               <ArrowDown size={15} />
             </a>
-
           </div>
         </div>
       </div>

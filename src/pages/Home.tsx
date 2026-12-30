@@ -4,11 +4,13 @@ import EventsSection from "../components/sections/EventsSection";
 import ScheduleSection from "../components/sections/ScheduleSection";
 import SponsorsSection from "../components/sections/SponsorsSection";
 import ContactSection from "../components/sections/ContactSection";
+import CountdownSection from "../components/sections/CountdownSection";
 
 export default function Home() {
   return (
     <>
       <Hero />
+      <CountdownSection />
       <AboutSection />
       <EventsSection />
       <ScheduleSection />

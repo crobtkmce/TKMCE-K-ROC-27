@@ -23,7 +23,7 @@ export default function ScheduleSection() {
               </p>
 
               <p className="mt-6 font-bold tracking-widest text-kroc-pink">
-                xx-yy FEBRUARY 2027
+                20-21 FEBRUARY 2027
               </p>
             </div>
 
